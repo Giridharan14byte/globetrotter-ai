@@ -1,35 +1,39 @@
-# Globetrotter AI — Zero-Cost Multi-Agent Travel & Logistics Planner
+<div align="center">
 
-Globetrotter AI is a full-stack multi-agent travel planning application engineered for free-tier reliability. Instead of relying on a single LLM call, it coordinates specialized agents through a custom harness featuring multi-provider failover (Gemini, Groq, OpenRouter), prompt-injection guardrails, schema-validated logistics tools, SHA-256 state checkpoints, human-in-the-loop approval gates, and evaluation telemetry.
+# Globetrotter AI
 
-## Live Demo
+**Zero-Cost Multi-Agent Travel & Logistics Planner**
 
-- **Frontend (Vercel):** `https://YOUR-VERCEL-URL.vercel.app`
-- **Backend API (Render):** `https://YOUR-RENDER-URL.onrender.com/docs`
-- **Demo Video:** `https://YOUR-DEMO-VIDEO-LINK`
+Full-stack AI engineering demo featuring free-tier LLM failover (`Gemini` → `Groq` → `OpenRouter`), prompt-injection guardrails, schema-validated tools, critic auditing, human-in-the-loop approval, and pre-trip checklists.
 
-## Architecture Overview
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://YOUR-FRONTEND.vercel.app)
+[![Backend API](https://img.shields.io/badge/API-Render-46E3B7?style=for-the-badge&logo=render&logoColor=0E1726)](https://YOUR-BACKEND.onrender.com/api/health/providers)
+[![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
 
-```text
-User Brief (React + Vite)
-   │
-   ▼
-[01. Prompt-Injection & Bounds Guardrail] ──► Blocks override / exfiltration attempts
-   │
-   ▼
-[02. Planning Agent] ──► Day-by-day itinerary draft
-   │
-   ▼
-[03. Schema-Validated Tools]
-   ├── search_flights()
-   ├── search_hotels()
-   └── compute_budget()
-   │
-   ▼
-[04. Reflection / Critic Agent] ──► Budget audit, risk alerts & optimizations
-   │
-   ▼
-[05. Human-in-the-Loop Approval Gate] ──► Final sign-off + SHA-256 checkpoint ledger
-   │
-   ▼
-[Pre-Trip Packing & Document Checklist] ──► Saved locally per run
+</div>
+
+---
+
+## Live Links
+- **Frontend (Vercel):** https://globetrotter-ai-iota.vercel.app
+- **Backend Health (Render):** https://globetrotter-ai-7zmx.onrender.com/api/health/providers
+- **Demo Video:** [Watch Walkthrough](https://YOUR-VIDEO-LINK)
+
+> *Note: Render free tier sleeps after inactivity. The first request may take ~30–50 seconds to wake up.*
+
+---
+
+## Architecture
+
+```mermaid
+flowchart LR
+    U[User Brief] --> G[Prompt-Injection Guardrails]
+    G -->|Blocked| X[HTTP 400 / Blocked]
+    G -->|Safe| H[Custom Failover Harness]
+    H --> P[Planning Agent]
+    P --> T[Flight, Hotel & Budget Tools]
+    T --> C[Reflection / Critic Agent]
+    C --> HITL[Human-in-the-Loop Approval]
+    HITL --> F[Approved Itinerary + Checklist]
+    H -.-> F1[Gemini -> Groq -> OpenRouter]
