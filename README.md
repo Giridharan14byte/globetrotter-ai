@@ -16,7 +16,7 @@ Full-stack AI engineering demo featuring free-tier LLM failover (`Gemini` → `G
 ---
 
 ## Live Links
-- **Frontend (Vercel):** https://globetrotter-ai-iota.vercel.app
+- **Frontend (Vercel):** https://globetrotter-ai-iota.vercel.app/
 - **Backend Health (Render):** https://globetrotter-ai-7zmx.onrender.com/api/health/providers
 - **Demo Video:** [Watch Walkthrough](https://YOUR-VIDEO-LINK)
 
@@ -34,10 +34,7 @@ flowchart LR
     H --> P[Planning Agent]
     P --> T[Flight, Hotel & Budget Tools]
     T --> C[Reflection / Critic Agent]
-    C --> HITL[Human-in-the-Loop Approval]
-    HITL --> F[Approved Itinerary + Checklist]
-    H -.-> F1[Gemini -> Groq -> OpenRouter]
-Cost Transparency: Flight and hotel pricing use deterministic reference catalog tools (not paid live GDS APIs) to stay strictly $0. Guardrails, orchestration, failover retries, JSON parsing, and critic reviews run against real LLM APIs.
+
 Key Features
 Multi-Provider Free-Tier LLM Failover — Gemini → Groq (dynamic model lookup) → OpenRouter, with exponential backoff on retryable errors (429/5xx) and instant fallback on auth/model errors (401/403/404).
 Prompt-Injection Guardrails — Blocks instruction-override attempts and out-of-bounds inputs before any LLM call runs.
@@ -75,3 +72,6 @@ npm run dev
 Open http://localhost:5173 (Backend runs on http://localhost:8000).
 Author
 Giridharan — GitHub · LinkedIn
+    C --> HITL[Human-in-the-Loop Approval]
+    HITL --> F[Approved Itinerary + Checklist]
+    H -.-> F1[Gemini -> Groq -> OpenRouter]
