@@ -16,6 +16,34 @@ A full-stack AI engineering demo featuring multi-provider LLM failover, prompt-i
 
 ---
 
+## 🎬 Demo Video
+
+<p align="center">
+
+**▶️ Watch the Globetrotter AI Project Walkthrough**
+
+[![Watch Demo](https://img.shields.io/badge/▶_Watch_Project_Demo-Video-red?style=for-the-badge&logo=youtube&logoColor=white)](YOUR_DEMO_VIDEO_LINK)
+
+</p>
+
+---
+
+## 📸 Screenshots
+
+| Trip Planner & Route Presets | Prompt-Injection Guardrail Block |
+| :---: | :---: |
+| ![Planner](docs/screenshots/01-hero-planner.png) | ![Guardrail Block](docs/screenshots/02-guardrail-block.png) |
+
+| Itinerary, Flights & Budget Gates | Critic Review & Pre-Trip Checklist |
+| :---: | :---: |
+| ![Itinerary](docs/screenshots/03-itinerary-approval.png) | ![Checklist](docs/screenshots/04-critic-checklist.png) |
+
+| Agent Trace, Tool JSON & Checkpoints | Failover Harness & Telemetry |
+| :---: | :---: |
+| ![Trace](docs/screenshots/05-agent-trace.png) | ![Telemetry](docs/screenshots/06-harness-telemetry.png) |
+
+---
+
 ## 🚀 Overview
 
 **Globetrotter AI** is a multi-agent travel planning application designed to demonstrate practical AI engineering concepts through a zero-cost architecture using free-tier LLM providers.
@@ -30,7 +58,7 @@ The backend implements a custom LLM failover harness that dynamically switches b
 |---|---|
 | Frontend | [Globetrotter AI – Vercel](https://globetrotter-ai-iota.vercel.app/) |
 | Backend Health | [Provider Health API](https://globetrotter-ai-7zmx.onrender.com/api/health/providers) |
-| Demo Video | [Watch Walkthrough](https://YOUR-VIDEO-LINK) |
+| Demo Video | [Watch Walkthrough](YOUR_DEMO_VIDEO_LINK) |
 
 > **Deployment Note:** The Render free tier may put the backend to sleep after inactivity. The first request may take approximately 30–50 seconds while the service wakes up.
 
@@ -120,6 +148,7 @@ The failover harness implements:
 - Reduces hallucinated pricing by separating calculations from LLM-generated text.
 
 ### 4. Reflection / Critic Agent
+
 Independently evaluates the generated travel plan for:
 
 - Budget feasibility.
@@ -163,26 +192,6 @@ Globetrotter AI is designed to operate using free-tier LLM providers and free de
 **Important:** Flight and hotel pricing use deterministic reference catalog tools, not paid live Global Distribution System (GDS) APIs. This keeps the demonstration cost-free while maintaining predictable tool outputs.
 
 LLM orchestration, guardrails, failover, structured response parsing, and critic reviews use real LLM API integrations.
-
----
-
-## 📸 Screenshots
-
-### Planner & Guardrail Check
-
-![Planner and Guardrail Check](docs/screenshots/01-planner.png)
-
-### Itinerary, Flights & Budget
-
-![Itinerary, Flights and Budget](docs/screenshots/02-itinerary.png)
-
-### Approval & Pre-Trip Checklist
-
-![Approval and Pre-Trip Checklist](docs/screenshots/03-checklist.png)
-
-### Trace & Telemetry
-
-![Trace and Telemetry](docs/screenshots/04-trace.png)
 
 ---
 
